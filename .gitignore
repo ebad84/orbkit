@@ -15,3 +15,4 @@ credentials.json
 secrets/
 *.zip
 .aistudio/
+public/assets/aistudio/

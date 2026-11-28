@@ -141,39 +141,70 @@ export function generatePortableEmbedCode({
       });
       wrapper.appendChild(fxHost);
 
+      const preloadLayer = (url) => new Promise((resolve) => {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => (img.decode ? img.decode().then(() => resolve(true), () => resolve(true)) : resolve(true));
+        img.onerror = () => resolve(false);
+        img.src = url;
+        if (img.complete && img.naturalWidth > 0) resolve(true);
+      });
+
+      const layerPreloads = cfg.effectLayers.map((l) => preloadLayer(l.src));
+      let playToken = 0;
+
       const clearFxTimers = () => {
+        playToken += 1;
         while (timers.length) clearTimeout(timers.pop());
         fxHost.innerHTML = '';
       };
 
       const playFx = () => {
         clearFxTimers();
-        cfg.effectLayers.forEach((layer) => {
-          const start = Math.max(0, layer.start || 0);
-          const dur = Math.max(500, layer.duration || 4000);
-          const delay = Math.max(0, layer.loopDelay || 0);
-          const spawn = () => {
-            const el = createMedia(layer.src, false, '');
-            Object.assign(el.style, {
-              position: 'absolute',
-              inset: '0',
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              zIndex: String(layer.zIndex || 100),
-            });
-            fxHost.appendChild(el);
-            if (!layer.loop) {
-              timers.push(setTimeout(() => el.remove(), dur));
-            } else if (delay > 0) {
-              timers.push(setTimeout(() => {
-                el.remove();
-                timers.push(setTimeout(spawn, delay));
-              }, dur));
-            }
+        const token = playToken;
+        const introEnd = cfg.effectLayers.reduce((m, l) => (!l.loop ? Math.max(m, Math.max(0, l.start || 0) + Math.max(500, l.duration || 4000)) : m), 0);
+        const loopCount = cfg.effectLayers.filter((l) => l.loop).length;
+        const normalized = cfg.effectLayers.map((layer, i) => {
+          const rawStart = Math.max(0, layer.start || 0);
+          return {
+            layer,
+            index: i,
+            start: layer.loop && introEnd > 0 && rawStart > introEnd ? introEnd : rawStart,
+            dur: Math.max(500, layer.duration || 4000),
+            delay: !layer.loop ? 0 : loopCount <= 1 ? 0 : Math.min(Math.max(0, layer.loopDelay || 0), 1200),
           };
-          if (start === 0) spawn();
-          else timers.push(setTimeout(spawn, start));
+        });
+
+        const firstGroup = normalized.filter((n) => n.start === 0);
+        const waitInitial = firstGroup.length ? Promise.all(firstGroup.map((n) => layerPreloads[n.index])) : Promise.resolve([true]);
+
+        waitInitial.then(() => {
+          if (token !== playToken) return;
+          normalized.forEach(({ layer, index, start, dur, delay }) => {
+            const spawn = () => {
+              if (token !== playToken) return;
+              const el = createMedia(layer.src, false, '');
+              Object.assign(el.style, {
+                position: 'absolute',
+                inset: '0',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                zIndex: String(layer.zIndex || 100),
+              });
+              fxHost.appendChild(el);
+              if (!layer.loop) {
+                timers.push(setTimeout(() => el.remove(), dur));
+              } else if (delay > 0) {
+                timers.push(setTimeout(() => {
+                  el.remove();
+                  timers.push(setTimeout(spawn, delay));
+                }, dur));
+              }
+            };
+            if (start === 0) spawn();
+            else timers.push(setTimeout(() => layerPreloads[index].then(spawn), start));
+          });
         });
       };
 

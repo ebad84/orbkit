@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Plus, Search, Trash2, X } from 'lucide-react';
 import { CollectibleItem, CollectibleType } from '../types/collectible';
+import { preloadEffectAssets } from '../utils/effectPreloader';
 import { MediaAsset } from './MediaAsset';
 
 interface CatalogSidebarProps {
@@ -175,6 +176,12 @@ export function CatalogSidebar({
                 <div
                   key={item.id}
                   onClick={() => onSelectItem(item)}
+                  onMouseEnter={() => {
+                    if (item.type === 'effect') preloadEffectAssets(item);
+                  }}
+                  onFocus={() => {
+                    if (item.type === 'effect') preloadEffectAssets(item);
+                  }}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
