@@ -1,0 +1,6 @@
+{
+  "name": "OrbKit Studio",
+  "description": "Client-side studio and Chrome extension toolkit for collecting, previewing, exporting, and embedding Discord Avatar Decorations, Profile Effects, and Nameplates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

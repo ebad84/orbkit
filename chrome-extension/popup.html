@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrbKit Collector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">OrbKit Collector</div>
+      <div class="top-actions">
+        <button id="btn-scan" class="scan-btn" type="button" title="Flush buffered API data from active Discord tab">
+          Sync Tab
+        </button>
+        <button id="toggle-capture" class="toggle-btn" type="button">Start Capture</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="stat">
+        <span class="stat-label">Decorations</span>
+        <span id="count-decoration" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Profile FX</span>
+        <span id="count-effect" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Nameplates</span>
+        <span id="count-nameplate" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-filter="all" type="button">All</button>
+      <button class="tab" data-filter="decoration" type="button">Decorations</button>
+      <button class="tab" data-filter="effect" type="button">Effects</button>
+      <button class="tab" data-filter="nameplate" type="button">Nameplates</button>
+    </nav>
+
+    <main id="item-list" class="item-list">
+      <div class="empty-state">
+        Toggle Start Capture ON, then browse the Discord Shop or click user profiles. Click Sync Tab to pull already-loaded shop data.
+      </div>
+    </main>
+
+    <footer class="actions">
+      <button id="btn-export" class="btn-primary" type="button">Export JSON</button>
+      <button id="btn-copy" class="btn-secondary" type="button">Copy JSON</button>
+      <button id="btn-clear" class="btn-ghost" type="button">Clear</button>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-discord: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-discord {
+  font-family: var(--font-discord);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transparency checkerboard utility for inspecting alpha edges */
+.bg-checkerboard-dark {
+  background-color: #0e1014;
+  background-image:
+    linear-gradient(45deg, #161920 25%, transparent 25%),
+    linear-gradient(-45deg, #161920 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #161920 75%),
+    linear-gradient(-45deg, transparent 75%, #161920 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.bg-checkerboard-light {
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 155, 164, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 155, 164, 0.45);
+}
+
+/* Starter collectible keyframes */
+@keyframes orb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orb-pulse-glow {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes fx-intro-burst {
+  0% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes fx-float-down {
+  0% {
+    transform: translateY(-18%) translateX(-4%) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(112%) translateX(8%) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fx-ripple-wave {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes fx-shimmer-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-orb-spin {
+  animation: orb-spin-slow 12s linear infinite;
+}
+
+.animate-orb-spin-fast {
+  animation: orb-spin-slow 6s linear infinite;
+}
+
+.animate-orb-spin-reverse {
+  animation: orb-spin-reverse 15s linear infinite;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse-glow 3.4s ease-in-out infinite;
+}
+
+.animate-fx-intro {
+  animation: fx-intro-burst 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fx-shimmer {
+  animation: fx-shimmer-slide 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-spin,
+  .animate-orb-spin-fast,
+  .animate-orb-spin-reverse,
+  .animate-orb-pulse,
+  .animate-fx-intro,
+  .animate-fx-shimmer {
+    animation: none;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "OrbKit Collector — Discord Collectibles Scraper",
+  "version": "2.0.0",
+  "description": "Passively capture Discord Avatar Decorations (Orbs), multi-layer Profile Effects, and animated Nameplates as you browse Discord profiles and the Shop, then export JSON for OrbKit Studio.",
+  "permissions": ["storage", "activeTab", "downloads"],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://ptb.discord.com/*",
+    "https://canary.discord.com/*",
+    "https://cdn.discordapp.com/*",
+    "https://media.discordapp.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://ptb.discord.com/*",
+        "https://canary.discord.com/*"
+      ],
+      "js": ["interceptor.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://ptb.discord.com/*",
+        "https://canary.discord.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OrbKit Collector"
+  }
+}
