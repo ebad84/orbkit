@@ -40,7 +40,17 @@ export interface CollectibleItem {
 export type CardTheme = 'dark' | 'light' | 'nitro';
 export type StudioTheme = 'dark' | 'light';
 export type UserStatus = 'online' | 'idle' | 'dnd' | 'offline';
-export type StudioTab = 'studio' | 'catalog' | 'embed' | 'extension';
+export type StudioTab = 'studio' | 'catalog' | 'embed' | 'vencord' | 'extension';
+
+export interface VencordConfig {
+  discordUserId: string;
+  discordUsername: string;
+  includeDecoration: boolean;
+  includeEffect: boolean;
+  includeNameplate: boolean;
+  applyToSelfInVencord: boolean;
+  decorationScale: number;
+}
 
 export interface StudioProfile {
   avatarUrl: string;

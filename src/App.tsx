@@ -6,6 +6,7 @@ import { EmbedStudioView } from './components/EmbedStudioView';
 import { ExtensionHubView } from './components/ExtensionHubView';
 import { ImportModal } from './components/ImportModal';
 import { InspectorPanel } from './components/InspectorPanel';
+import { VencordHubView } from './components/VencordHubView';
 import { DEFAULT_PROFILE, STARTER_COLLECTIBLES } from './data/starterCollectibles';
 import {
   CardTheme,
@@ -15,6 +16,7 @@ import {
   StudioProfile,
   StudioTab,
   StudioTheme,
+  VencordConfig,
 } from './types/collectible';
 
 const STORAGE_ITEMS_KEY = 'orbkit_studio_imported_items_v1';
@@ -71,6 +73,16 @@ export default function App() {
     includeNameplate: false,
     effectTrigger: 'hover',
     format: 'script',
+  });
+
+  const [vencordConfig, setVencordConfig] = useState<VencordConfig>({
+    discordUserId: '',
+    discordUsername: '',
+    includeDecoration: true,
+    includeEffect: true,
+    includeNameplate: true,
+    applyToSelfInVencord: true,
+    decorationScale: 1.24,
   });
 
   const [replayNonce, setReplayNonce] = useState(0);
@@ -176,7 +188,8 @@ export default function App() {
     { id: 'studio', label: 'Studio' },
     { id: 'catalog', label: 'Catalog' },
     { id: 'embed', label: 'Embed Script' },
-    { id: 'extension', label: 'Chrome Extension' },
+    { id: 'vencord', label: 'Vencord & Web' },
+    { id: 'extension', label: 'Collector Ext' },
   ];
 
   return (
@@ -302,6 +315,17 @@ export default function App() {
             nameplate={activeNameplate}
             config={embedConfig}
             onConfigChange={(patch) => setEmbedConfig((prev) => ({ ...prev, ...patch }))}
+            onNotify={notify}
+          />
+        )}
+
+        {activeTab === 'vencord' && (
+          <VencordHubView
+            decoration={activeDecoration}
+            effect={activeEffect}
+            nameplate={activeNameplate}
+            config={vencordConfig}
+            onConfigChange={(patch) => setVencordConfig((prev) => ({ ...prev, ...patch }))}
             onNotify={notify}
           />
         )}
